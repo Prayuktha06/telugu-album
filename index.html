@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Telugu Melody Hits - Premium Music Album Landing Page featuring the best Telugu melody songs, playback singers, and streaming links.">
+    <meta name="keywords" content="Telugu Melody Hits, Telugu Songs, Music Album, Sita Ramam, Ala Vaikunthapurramuloo, Pushpa, RRR, Jersey">
+    <meta name="author" content="Telugu Melody Hits">
+    <title>Telugu Melody Hits | Best Telugu Songs Collection</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Embedded Styles -->
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & RESET
+           ========================================================================== */
+        :root {
+            --bg-dark: #0F0F0F;
+            --bg-darker: #070707;
+            --primary: #8A2BE2; /* Purple */
+            --primary-glow: rgba(138, 43, 226, 0.4);
+            --secondary: #00E5FF; /* Cyan */
+            --secondary-glow: rgba(0, 229, 255, 0.4);
+            --accent: #FFD700; /* Gold */
+            --text-white: #FFFFFF;
+            --text-gray: #A0A0A0;
+            --text-light: #E0E0E0;
+            --glass-bg: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover-bg: rgba(255, 255, 255, 0.1);
+            --glass-hover-border: rgba(0, 229, 255, 0.3);
+            --font-main: 'Poppins', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius-lg: 16px;
+            --border-radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        li {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: var(--border-radius-sm);
+            border: 2px solid var(--bg-darker);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* Selection Color */
+        ::selection {
+            background-color: var(--primary);
+            color: var(--text-white);
+        }
+
+        /* Decorative Background Glows */
+        .bg-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(120px);
+            opacity: 0.35;
+        }
+        .glow-1 {
+            top: 10%;
+            left: -100px;
+            background: var(--primary);
+        }
+        .glow-2 {
+            top: 40%;
+            right: -100px;
+            background: var(--secondary);
+        }
+        .glow-3 {
+            bottom: 10%;
+            left: 20%;
+            background: var(--primary);
+        }
+
+        /* Common Layout Elements */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--border-radius-lg);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            background: var(--glass-hover-bg);
+            border-color: var(--glass-hover-border);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        /* Buttons Styling */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 8px;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #a24bf5 100%);
+            color: var(--text-white);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6);
+            background: linear-gradient(135deg, #a24bf5 0%, var(--primary) 100%);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--secondary);
+            color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--bg-darker);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--secondary-glow);
+        }
+
+        /* ==========================================================================
+           1. HEADER & NAVIGATION
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90px;
+        }
+
+        /* Logo design */
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-white);
+            gap: 8px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo svg {
+            fill: var(--secondary);
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* CSS Checkbox Hack for Mobile Menu Toggle */
+        .nav-checkbox {
+            display: none;
+        }
+
+        .nav-toggle-btn {
+            display: none;
+        }
+
+        /* ==========================================================================
+           2. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            padding: 160px 0 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(138, 43, 226, 0.15);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: var(--secondary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .hero-badge-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
+            100% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(0, 229, 255, 0); }
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Floating Album Cover Visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-album-frame {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 1;
+            border-radius: var(--border-radius-lg);
+            padding: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .hero-album-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .hero-album-disc {
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #222 10%, #000 40%, #111 60%, #000 70%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            z-index: -1;
+            border: 2px solid #333;
+            animation: spin 20s linear infinite;
+        }
+
+        .hero-album-disc-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 35%;
+            height: 35%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: 3px solid #111;
+        }
+
+        @keyframes spin {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           3. ALBUM INFORMATION
+           ========================================================================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-icon {
+            margin: 0 auto 20px auto;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 229, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .info-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .info-card:hover .info-icon {
+            background: var(--secondary);
+            transform: rotateY(360deg);
+        }
+
+        .info-card:hover .info-icon svg {
+            fill: var(--bg-darker);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .info-card:hover::before {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. POPULAR TELUGU SONGS
+           ========================================================================== */
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .song-card {
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        .song-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .song-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.15);
+            font-family: var(--font-main);
+            transition: var(--transition-smooth);
+        }
+
+        .song-card:hover .song-number {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .song-details {
+            flex-grow: 1;
+        }
+
+        .song-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-white);
+            transition: var(--transition-smooth);
+        }
+
+        .song-card:hover .song-title {
+            color: var(--secondary);
+        }
+
+        .song-movie {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .song-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--border-radius-sm);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .song-genre {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .song-duration {
+            color: var(--text-gray);
+        }
+
+        .audio-player-wrapper {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .song-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+
+        .song-stars {
+            color: var(--accent);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* CSS Visualizer Graphic on Hover */
+        .song-visualizer-wrap {
+            height: 20px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            opacity: 0.3;
+            transition: var(--transition-smooth);
+        }
+
+        .song-card:hover .song-visualizer-wrap {
+            opacity: 1;
+        }
+
+        .song-bar {
+            width: 3px;
+            height: 100%;
+            background-color: var(--secondary);
+            border-radius: 10px;
+            transform-origin: bottom;
+            animation: bounce-wave 0.8s ease-in-out infinite alternate;
+            animation-play-state: paused; /* Play animation when user hovers */
+        }
+
+        .song-card:hover .song-bar {
+            animation-play-state: running;
+        }
+
+        .song-bar:nth-child(1) { animation-duration: 0.7s; animation-delay: 0.1s; }
+        .song-bar:nth-child(2) { animation-duration: 0.9s; animation-delay: 0.3s; background-color: var(--primary); }
+        .song-bar:nth-child(3) { animation-duration: 0.6s; animation-delay: 0.2s; }
+        .song-bar:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.4s; background-color: var(--primary); }
+
+        @keyframes bounce-wave {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* ==========================================================================
+           5. FEATURED ARTIST SECTION
+           ========================================================================== */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .artist-visual {
+            position: relative;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .artist-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .artist-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .artist-bio-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .artist-bio-title span {
+            color: var(--secondary);
+        }
+
+        .artist-bio-text {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .artist-achievements {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .achieve-card {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .achieve-num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .achieve-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .social-label {
+            font-weight: 600;
+            color: var(--text-white);
+            font-size: 0.95rem;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-light);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .social-link:hover svg {
+            fill: var(--bg-darker);
+        }
+
+        /* ==========================================================================
+           6. ALBUM GALLERY
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 280px;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item.col-span-2 {
+            grid-column: span 2;
+        }
+
+        .gallery-item.row-span-2 {
+            grid-row: span 2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 15, 15, 0.95) 10%, rgba(138, 43, 226, 0.4) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 15px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .gallery-category {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           7. LISTENER REVIEWS
+           ========================================================================== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 24px;
+            right: 30px;
+            font-size: 4rem;
+            line-height: 1;
+            font-family: Georgia, serif;
+            color: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+
+        .review-text {
+            color: var(--text-light);
+            font-size: 0.98rem;
+            line-height: 1.6;
+            font-style: italic;
+            flex-grow: 1;
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 20px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--text-white);
+        }
+
+        .review-role {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* ==========================================================================
+           8. STREAMING PLATFORMS
+           ========================================================================== */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .platform-card {
+            padding: 25px 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .platform-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--text-light);
+            transition: var(--transition-smooth);
+        }
+
+        .platform-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        /* Custom Brand Color Hover states for Streaming Platforms */
+        /* Spotify: #1DB954 */
+        .platform-card:hover.spotify {
+            border-color: #1DB954;
+            box-shadow: 0 10px 25px rgba(29, 185, 84, 0.25);
+        }
+        .platform-card:hover.spotify svg { fill: #1DB954; }
+
+        /* YouTube Music: #FF0000 */
+        .platform-card:hover.youtube {
+            border-color: #FF0000;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.25);
+        }
+        .platform-card:hover.youtube svg { fill: #FF0000; }
+
+        /* Apple Music: #FA243C */
+        .platform-card:hover.apple {
+            border-color: #FA243C;
+            box-shadow: 0 10px 25px rgba(250, 36, 60, 0.25);
+        }
+        .platform-card:hover.apple svg { fill: #FA243C; }
+
+        /* Amazon Music: #00A8E1 */
+        .platform-card:hover.amazon {
+            border-color: #00A8E1;
+            box-shadow: 0 10px 25px rgba(0, 168, 225, 0.25);
+        }
+        .platform-card:hover.amazon svg { fill: #00A8E1; }
+
+        /* JioSaavn: #3EAB80 */
+        .platform-card:hover.saavn {
+            border-color: #3EAB80;
+            box-shadow: 0 10px 25px rgba(62, 171, 128, 0.25);
+        }
+        .platform-card:hover.saavn svg { fill: #3EAB80; }
+
+        /* Gaana: #E72C30 */
+        .platform-card:hover.gaana {
+            border-color: #E72C30;
+            box-shadow: 0 10px 25px rgba(231, 44, 48, 0.25);
+        }
+        .platform-card:hover.gaana svg { fill: #E72C30; }
+
+        /* ==========================================================================
+           9. NEWSLETTER
+           ========================================================================== */
+        .newsletter-card {
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .newsletter-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-title span {
+            color: var(--secondary);
+        }
+
+        .newsletter-desc {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 550px;
+            margin: 0 auto;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 16px 24px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .newsletter-btn {
+            border: none;
+        }
+
+        /* ==========================================================================
+           10. FOOTER
+           ========================================================================== */
+        .footer {
+            background-color: var(--bg-darker);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 80px 0 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-desc {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: var(--text-gray);
+        }
+
+        .footer-link:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-gray);
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--secondary);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-social-link svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text-light);
+        }
+
+        .footer-social-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .footer-social-link:hover svg {
+            fill: var(--text-white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE STYLES (MEDIA QUERIES)
+           ========================================================================== */
+
+        /* Tablets & iPads (Portrait & Landscape) */
+        @media (max-width: 992px) {
+            html {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            /* Header menu collapse */
+            .nav-toggle-btn {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                width: 30px;
+                height: 20px;
+                cursor: pointer;
+                z-index: 1002;
+            }
+
+            .nav-toggle-btn .bar {
+                height: 3px;
+                width: 100%;
+                background-color: var(--text-white);
+                border-radius: 2px;
+                transition: var(--transition-smooth);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 25px;
+                z-index: 1001;
+                transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+            }
+
+            .nav-checkbox:checked ~ .nav-menu {
+                right: 0;
+            }
+
+            /* Toggle animations */
+            .nav-checkbox:checked ~ .nav-toggle-btn .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+                background-color: var(--secondary);
+            }
+            .nav-checkbox:checked ~ .nav-toggle-btn .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-checkbox:checked ~ .nav-toggle-btn .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+                background-color: var(--secondary);
+            }
+
+            /* Hero adjustment */
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-badge, .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-album-frame {
+                max-width: 320px;
+            }
+
+            .hero-album-disc {
+                right: -45px;
+            }
+
+            /* Album Info adjustment */
+            .info-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            /* Featured Artist adjustment */
+            .artist-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .artist-image {
+                height: 380px;
+            }
+
+            /* Gallery adjustment */
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 240px;
+            }
+
+            /* Reviews adjustment */
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            /* Platforms */
+            .platforms-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 576px) {
+            html {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 220px;
+            }
+
+            .gallery-item.col-span-2 {
+                grid-column: span 1;
+            }
+
+            .platforms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-card {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Glow Layers -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- ==========================================================================
+       1. HEADER SECTION
+       ========================================================================== -->
+    <header class="header">
+        <div class="container nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+                <span>Telugu Hits</span>
+            </a>
+            
+            <!-- Pure CSS menu control -->
+            <input type="checkbox" id="nav-checkbox" class="nav-checkbox">
+            
+            <!-- Mobile Menu Toggle Button -->
+            <label for="nav-checkbox" class="nav-toggle-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </label>
+            
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#album" class="nav-link">Album</a>
+                <a href="#songs" class="nav-link">Songs</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <a href="#songs" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Listen Now</a>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       2. HERO SECTION
+       ========================================================================== -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <!-- Left Info Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-pulse"></span>
+                    Trending Album 2026
+                </div>
+                <h1 class="hero-title">Telugu <br><span>Melody Hits</span></h1>
+                <h2 class="hero-subtitle">Feel Every Beat, Every Emotion</h2>
+                <p class="hero-desc">
+                    Immerse yourself in a curated collection of the most beautiful Telugu cinematic melodies. From heartfelt romances to high-energy anthems, experience the musical brilliance of Tollywood’s finest playback artists.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#songs" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        Listen Now
+                    </a>
+                    <a href="#songs" class="btn btn-secondary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                        Explore Songs
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Album Artwork -->
+            <div class="hero-visual">
+                <div class="hero-album-frame">
+                    <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=800&auto=format&fit=crop&q=80" alt="Telugu Melody Hits Album Cover" class="hero-album-image">
+                    <div class="hero-album-disc">
+                        <div class="hero-album-disc-inner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. ALBUM INFORMATION SECTION
+       ========================================================================== -->
+    <section class="section" id="album">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Overview</span>
+                <h2 class="section-title">Album <span>Information</span></h2>
+            </div>
+            
+            <div class="info-grid">
+                <!-- Card 1: Release Year -->
+                <div class="info-card glass-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.11-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                        </svg>
+                    </div>
+                    <div class="info-label">Release Year</div>
+                    <div class="info-value">2026</div>
+                </div>
+                
+                <!-- Card 2: Language -->
+                <div class="info-card glass-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.42 3.47 1.63 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.33-.14 2 0 .67.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.42-3.47-1.63-4.33-3.56zm2.95-8H5.08c.86-1.93 2.49-3.14 4.33-3.56-.6 1.11-1.06 2.31-1.38 3.56zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.33-.16-2 0-.67.07-1.34.16-2h4.68c.09.66.16 1.33.16 2 0 .67-.07 1.34-.16 2zm.28 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.86 1.93-2.49 3.14-4.33 3.56zM16.36 14c.08-.66.14-1.33.14-2 0-.67-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+                        </svg>
+                    </div>
+                    <div class="info-label">Language</div>
+                    <div class="info-value">Telugu</div>
+                </div>
+
+                <!-- Card 3: Genre -->
+                <div class="info-card glass-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <div class="info-label">Genre</div>
+                    <div class="info-value">Film Music</div>
+                </div>
+
+                <!-- Card 4: Songs Count -->
+                <div class="info-card glass-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zm-3-5h-4V7h4v4z"/>
+                        </svg>
+                    </div>
+                    <div class="info-label">Tracks</div>
+                    <div class="info-value">10 Songs</div>
+                </div>
+
+                <!-- Card 5: Duration -->
+                <div class="info-card glass-card">
+                    <div class="info-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+                        </svg>
+                    </div>
+                    <div class="info-label">Duration</div>
+                    <div class="info-value">39 Mins</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       4. POPULAR SONGS SECTION
+       ========================================================================== -->
+    <section class="section" id="songs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Playlist</span>
+                <h2 class="section-title">Popular <span>Telugu Songs</span></h2>
+            </div>
+            
+            <div class="songs-grid">
+                <!-- Song 1: Inthandham -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">01</span>
+                        <div class="song-details">
+                            <div class="song-title">Inthandham</div>
+                            <div class="song-movie">Sita Ramam</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Classical Melody</span>
+                        <span class="song-duration">3:43</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/2sB0H3B2pT0YjK667K2Ym5?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 2: Oh Sita Hey Rama -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">02</span>
+                        <div class="song-details">
+                            <div class="song-title">Oh Sita Hey Rama</div>
+                            <div class="song-movie">Sita Ramam</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Romantic Melody</span>
+                        <span class="song-duration">4:09</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/3Vv3lJm8G18E3r3j7j6D1r?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 3: Kaanunna Kalyanam -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">03</span>
+                        <div class="song-details">
+                            <div class="song-title">Kaanunna Kalyanam</div>
+                            <div class="song-movie">Sita Ramam</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Festive Melody</span>
+                        <span class="song-duration">3:52</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/2T9k099pP05sT01C7aK6iF?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 4: Samajavaragamana -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">04</span>
+                        <div class="song-details">
+                            <div class="song-title">Samajavaragamana</div>
+                            <div class="song-movie">Ala Vaikunthapurramuloo</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Semi-Classical</span>
+                        <span class="song-duration">3:41</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/0pM05yv5q4DqS7cK1Z1gH7?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 5: Butta Bomma -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">05</span>
+                        <div class="song-details">
+                            <div class="song-title">Butta Bomma</div>
+                            <div class="song-movie">Ala Vaikunthapurramuloo</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Dance Pop</span>
+                        <span class="song-duration">3:18</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/6x65Y2U5M5Jz2oJ968Y4P0?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 6: Srivalli -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">06</span>
+                        <div class="song-details">
+                            <div class="song-title">Srivalli</div>
+                            <div class="song-movie">Pushpa</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Folk Melody</span>
+                        <span class="song-duration">3:44</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/665nOqRzYvGf4yJ1z0o0Gz?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 7: Oo Antava -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">07</span>
+                        <div class="song-details">
+                            <div class="song-title">Oo Antava</div>
+                            <div class="song-movie">Pushpa</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Folk Dance</span>
+                        <span class="song-duration">3:48</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/2n95b2H3L4w6j8oZ4u5n9f?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 8: Naatu Naatu -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">08</span>
+                        <div class="song-details">
+                            <div class="song-title">Naatu Naatu</div>
+                            <div class="song-movie">RRR</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Energetic Dance</span>
+                        <span class="song-duration">3:35</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/4425q3W073iZ7r8Qp0mR3f?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 9: Komuram Bheemudo -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">09</span>
+                        <div class="song-details">
+                            <div class="song-title">Komuram Bheemudo</div>
+                            <div class="song-movie">RRR</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Emotional Epic</span>
+                        <span class="song-duration">5:02</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/12mHj80H865k7qY2L0z7l1?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 10: Adhento Gaani Vunnapaatuga -->
+                <div class="song-card glass-card">
+                    <div class="song-card-header">
+                        <span class="song-number">10</span>
+                        <div class="song-details">
+                            <div class="song-title">Adhento Gaani Vunnapaatuga</div>
+                            <div class="song-movie">Jersey</div>
+                        </div>
+                    </div>
+                    <div class="song-badge">
+                        <span class="song-genre">Melancholic Romance</span>
+                        <span class="song-duration">4:02</span>
+                    </div>
+                    <!-- Spotify Embed Player for Actual Song Playback -->
+                    <div class="audio-player-wrapper">
+                        <iframe src="https://open.spotify.com/embed/track/4V2s5L9z4eC8w5Q8Y5c2V5?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius: var(--border-radius-sm); border: none;"></iframe>
+                    </div>
+                    <div class="song-meta">
+                        <span class="song-stars">★★★★★</span>
+                        <div class="song-visualizer-wrap">
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                            <span class="song-bar"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       5. FEATURED ARTISTS SECTION
+       ========================================================================== -->
+    <section class="section">
+        <div class="container artist-grid">
+            <!-- Left image visualizer -->
+            <div class="artist-visual">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&auto=format&fit=crop&q=80" alt="Telugu Playback Singers Group" class="artist-image">
+            </div>
+
+            <!-- Right biography details -->
+            <div class="artist-content">
+                <span class="section-subtitle" style="display:inline-block; margin-bottom: 0;">Featured Artists</span>
+                <h2 class="artist-bio-title">Voices Behind The <span>Melody</span></h2>
+                <p class="artist-bio-text">
+                    This album is brought to life by legendary and contemporary voices of Telugu cinema. Captivating performances by iconic singers who weave magic into every word, creating evergreen soundtracks that define generations of Tollywood musical history.
+                </p>
+
+                <!-- Statistics Cards -->
+                <div class="artist-achievements">
+                    <div class="achieve-card glass-card">
+                        <div class="achieve-num">150+</div>
+                        <div class="achieve-label">Tracks Recorded</div>
+                    </div>
+                    <div class="achieve-card glass-card">
+                        <div class="achieve-num">12</div>
+                        <div class="achieve-label">Music Awards</div>
+                    </div>
+                    <div class="achieve-card glass-card">
+                        <div class="achieve-num">800M+</div>
+                        <div class="achieve-label">Global Streams</div>
+                    </div>
+                </div>
+
+                <!-- Social Handles -->
+                <div class="social-row">
+                    <span class="social-label">Follow Artist Community:</span>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.1 2A3.7 3.7 0 0 0 4 7.7v8.6A3.7 3.7 0 0 0 7.7 20h8.6a3.7 3.7 0 0 0 3.7-3.7V7.7A3.7 3.7 0 0 0 16.3 4H7.7zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.75-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       6. ALBUM GALLERY SECTION
+       ========================================================================== -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Visuals</span>
+                <h2 class="section-title">Album <span>Gallery</span></h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 (Wide Poster) -->
+                <div class="gallery-item col-span-2">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=80" alt="DJ Deck in Neon lights" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Live Event</span>
+                        <div class="gallery-title">Melody Unplugged Session</div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=600&auto=format&fit=crop&q=80" alt="Abstract neon visualizer background" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Art Design</span>
+                        <div class="gallery-title">Vocal Beats Cover Art</div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80" alt="Retro microphone on stage" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Studio Session</span>
+                        <div class="gallery-title">Recording Studio Magic</div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 (Wide Poster) -->
+                <div class="gallery-item col-span-2">
+                    <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&auto=format&fit=crop&q=80" alt="Orchestra playing violin" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Orchestral</span>
+                        <div class="gallery-title">Classical Violins Recording</div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=600&auto=format&fit=crop&q=80" alt="Jazz Saxophone playing" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Instrumental</span>
+                        <div class="gallery-title">Fusion Jazz Melodies</div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&auto=format&fit=crop&q=80" alt="Live crowd cheering" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Concert</span>
+                        <div class="gallery-title">Fans Singing Along Live</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       7. LISTENER REVIEWS SECTION
+       ========================================================================== -->
+    <section class="section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Feedback</span>
+                <h2 class="section-title">Listener <span>Reviews</span></h2>
+            </div>
+            
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card glass-card">
+                    <span class="quote-icon">“</span>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "The collection is absolutely spectacular. Sita Ramam melodies take me to another universe every time I hit play. The design of this landing page matches the soulful vibe of the songs perfectly!"
+                    </p>
+                    <div class="review-user">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Riya Sharma" class="review-avatar">
+                        <div>
+                            <div class="review-name">Riya Sharma</div>
+                            <div class="review-role">Melody Fanatic</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card glass-card">
+                    <span class="quote-icon">“</span>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "An absolute treat for Telugu movie lovers! Having Samajavaragamana and Naatu Naatu in the same compilation is incredible. Love the premium look and the built-in Spotify players."
+                    </p>
+                    <div class="review-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="Karthik Reddy" class="review-avatar">
+                        <div>
+                            <div class="review-name">Karthik Reddy</div>
+                            <div class="review-role">Music Critic</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card glass-card">
+                    <span class="quote-icon">“</span>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "I play this album on loop while studying. Every track plays instantly with actual song previews. Highly recommended compilation of recent Telugu masterpieces!"
+                    </p>
+                    <div class="review-user">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80" alt="Srilekha V." class="review-avatar">
+                        <div>
+                            <div class="review-name">Srilekha V.</div>
+                            <div class="review-role">Student & Listener</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       8. STREAMING PLATFORMS SECTION
+       ========================================================================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Listen Everywhere</span>
+                <h2 class="section-title">Streaming <span>Platforms</span></h2>
+            </div>
+            
+            <div class="platforms-grid">
+                <!-- Spotify -->
+                <div class="platform-card glass-card spotify" onclick="window.open('https://open.spotify.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.894-.982-.336.076-.67-.135-.746-.472-.076-.336.135-.67.472-.746 3.856-.88 7.15-.506 9.822 1.13.295.18.387.563.206.863zm1.224-2.72c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.183-.412.125-.845-.108-.97-.52-.125-.413.108-.847.52-.972 3.666-1.112 8.232-.572 11.34 1.342.368.225.488.706.26 1.073zm.106-2.825C14.39 8.654 8.567 8.46 5.18 9.488c-.523.158-1.08-.142-1.238-.665-.158-.523.142-1.08.665-1.238 3.9-1.184 10.33-.96 14.39 1.45.472.28.625.893.345 1.365-.28.472-.893.626-1.365.346z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">Spotify</span>
+                </div>
+
+                <!-- YouTube Music -->
+                <div class="platform-card glass-card youtube" onclick="window.open('https://music.youtube.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-12l6 4-6 4V8z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">YouTube Music</span>
+                </div>
+
+                <!-- Apple Music -->
+                <div class="platform-card glass-card apple" onclick="window.open('https://music.apple.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.18 10.18c-.28.32-.61.64-1.02.97-1.11.9-1.63 1.95-1.57 3.12.06 1.17.65 2.11 1.77 2.82.09.06.12.18.06.27-.3.45-.69.87-1.16 1.25-.09.07-.22.06-.29-.03-.89-1.11-2.02-1.64-3.41-1.58-1.39.06-2.39.63-2.99 1.71-.05.09-.17.12-.26.06-.44-.31-.83-.69-1.17-1.13-.07-.09-.05-.22.04-.29 1.13-.88 1.63-1.95 1.51-3.21-.12-1.26-.78-2.19-2.01-2.79-.1-.05-.13-.17-.07-.26.43-.65.98-1.18 1.63-1.58.09-.05.21-.02.26.07.82 1.34 1.92 1.98 3.29 1.92s2.28-.69 2.73-1.95c.03-.09.13-.15.23-.13.56.09 1.09.28 1.58.57.09.05.12.17.06.26-.35.53-.68 1.05-1.01 1.57z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">Apple Music</span>
+                </div>
+
+                <!-- Amazon Music -->
+                <div class="platform-card glass-card amazon" onclick="window.open('https://music.amazon.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6 10.42c-.52-.39-1.29-.42-2.14-.1-.85.32-1.55 1.01-1.55 1.68 0 .52.36.81.91.81.78 0 1.59-.55 2.11-1.17.42-.48.67-1.22.67-1.22zm-7.66 2.45c-.23.16-.49.32-.78.48-.48.29-.97.48-1.42.48-.52 0-.81-.36-.81-1.07 0-1.17.91-2.43 2.56-3.15.52-.23 1.04-.42 1.49-.52l-.29 1.52c-.19.88-.49 1.72-.75 2.26zm3.18-5.32l-.97 5.09c-.1.52.06.84.45.84.42 0 .94-.49 1.33-1.1l.16-.84c-.45.45-.97.71-1.42.71-.52 0-.88-.42-.75-1.1l.94-4.93c.1-.52-.07-.84-.45-.84-.42 0-.94.49-1.33 1.1l-.16.84c.45-.45.97-.71 1.42-.71.52 0 .88.42.75 1.1l-.97 5.09z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">Amazon Music</span>
+                </div>
+
+                <!-- JioSaavn -->
+                <div class="platform-card glass-card saavn" onclick="window.open('https://www.jiosaavn.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.8 14.5c-.88 0-1.6-.72-1.6-1.6s.72-1.6 1.6-1.6 1.6.72 1.6 1.6-.72 1.6-1.6 1.6zm3.6-3.2c-.88 0-1.6-.72-1.6-1.6s.72-1.6 1.6-1.6 1.6.72 1.6 1.6-.72 1.6-1.6 1.6zm0-3.6c-.88 0-1.6-.72-1.6-1.6S12.92 6.5 13.8 6.5s1.6.72 1.6 1.6-.72 1.6-1.6 1.6z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">JioSaavn</span>
+                </div>
+
+                <!-- Gaana -->
+                <div class="platform-card glass-card gaana" onclick="window.open('https://gaana.com', '_blank')">
+                    <div class="platform-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.25H11v-5.5h2v5.5zm0-7.25H11V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <span class="platform-name">Gaana</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       9. NEWSLETTER SECTION
+       ========================================================================== -->
+    <section class="section">
+        <div class="container">
+            <div class="newsletter-card glass-card">
+                <h2 class="newsletter-title">Stay Updated on <span>New Hits</span></h2>
+                <p class="newsletter-desc">Subscribe to our newsletter to receive updates on upcoming Telugu songs, albums, and exclusive artist interviews.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address for subscription">
+                    <button type="submit" class="btn btn-primary newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       10. FOOTER SECTION
+       ========================================================================== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Info Column -->
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                        <span>Telugu Hits</span>
+                    </a>
+                    <p class="footer-desc">
+                        Bringing you the finest selection of Telugu film melodies. Rediscover soulful beats and classic hits daily.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Column -->
+                <div class="footer-col">
+                    <span class="footer-title">Quick Links</span>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#album" class="footer-link">Album Info</a></li>
+                        <li><a href="#songs" class="footer-link">Popular Songs</a></li>
+                        <li><a href="#gallery" class="footer-link">Album Gallery</a></li>
+                        <li><a href="#reviews" class="footer-link">Listener Reviews</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="footer-col">
+                    <span class="footer-title">Contact Support</span>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        <span>contact@telugumelodyhits.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>Hyderabad, Telangana, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Telugu Melody Hits. All rights reserved. Built with pure HTML & CSS.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
